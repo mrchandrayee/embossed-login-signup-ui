@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e8edf4">
+<title>Embossed Login Signup UI</title>
+<style>
+:root{--surface:#e8edf4;--ink:#263344;--muted:#7c899b;--blue:#0877ee;--cyan:#08b9e9;--shadow-dark:#c4cad3;--shadow-light:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--surface);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+.page{width:min(100%,390px)}
+h1{margin:0 0 26px;text-align:center;color:#df3d3d;font-size:clamp(22px,5vw,30px);font-weight:500;letter-spacing:-.7px}
+.shell{position:relative;padding:28px 24px 22px;border-radius:27px;background:var(--surface);box-shadow:12px 12px 28px var(--shadow-dark),-12px -12px 28px var(--shadow-light);overflow:hidden}
+.shell:before,.shell:after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.shell:before{width:150px;height:150px;left:-95px;top:-80px;box-shadow:12px 12px 24px #c4cad377,-12px -12px 24px #fff9}
+.shell:after{width:170px;height:170px;right:-125px;bottom:-115px;box-shadow:12px 12px 24px #c4cad377,-12px -12px 24px #fff9}
+.form-view{position:relative;z-index:1;display:none;animation:appear .35s ease}
+.form-view.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.mark{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:var(--surface);box-shadow:6px 6px 12px #c4cad3,-6px -6px 12px #fff}
+h2{font-size:17px;text-align:center;margin:0 0 3px;font-weight:750;color:#283443}
+.sub{font-size:9px;text-align:center;color:#8a96a5;margin:0 0 22px}
+.field{position:relative;margin:0 0 12px}
+.field input{width:100%;height:39px;border:0;outline:0;border-radius:11px;background:var(--surface);padding:0 13px;color:#344256;font:500 10px Inter,system-ui,sans-serif;box-shadow:inset 5px 5px 9px #c9cfd8,inset -5px -5px 9px #fff;transition:box-shadow .2s}
+.field input::placeholder{color:#8894a4;opacity:1}
+.field input:focus{box-shadow:inset 3px 3px 7px #c4cad3,inset -3px -3px 7px #fff,0 0 0 1px #8abfff}
+.field input:focus::placeholder{color:#1480eb}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:38px}
+.eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#627083;cursor:pointer;font-size:13px;padding:4px}
+.rowline{display:flex;justify-content:space-between;align-items:center;font-size:8px;color:#778496;margin:3px 3px 14px}
+.remember{display:flex;align-items:center;gap:5px}
+.remember input{width:10px;height:10px;margin:0;accent-color:#0877ee}
+a{color:#0877ee;text-decoration:none}
+a:hover{text-decoration:underline}
+.primary{width:100%;height:39px;border:0;border-radius:11px;background:var(--surface);color:#0877ee;font-size:9px;font-weight:800;letter-spacing:.3px;cursor:pointer;box-shadow:6px 6px 12px #c4cad3,-6px -6px 12px #fff;transition:box-shadow .18s,transform .18s,background .18s}
+.primary:hover{background:#eaf0f8;box-shadow:4px 4px 8px #c4cad3,-4px -4px 8px #fff}
+.primary:active{transform:translateY(1px);box-shadow:inset 4px 4px 8px #c4cad3,inset -4px -4px 8px #fff}
+.footnote{display:flex;align-items:center;justify-content:center;gap:10px;margin:17px 0 11px;font-size:8px;color:#788596}
+.round-action{width:29px;height:29px;border:0;border-radius:50%;background:var(--surface);color:#0877ee;font-size:17px;cursor:pointer;box-shadow:5px 5px 10px #c4cad3,-5px -5px 10px #fff;transition:.2s}
+.round-action:hover{transform:translateY(-2px);color:#005ac7}
+.social{display:flex;justify-content:center;gap:9px}
+.social button{width:23px;height:23px;border:0;border-radius:50%;background:var(--surface);color:#748295;font-size:9px;font-weight:700;cursor:pointer;box-shadow:4px 4px 8px #c4cad3,-4px -4px 8px #fff;transition:.2s}
+.social button:hover,.social button.selected{background:#0877ee;color:white;box-shadow:0 3px 10px #0877ee55}
+.status{min-height:13px;margin:8px 0 0;text-align:center;font-size:9px;color:#e24a54}
+.status.ok{color:#078d58}
+@media(max-width:420px){body{padding:18px}.shell{padding:25px 21px 20px}h1{margin-bottom:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>Embossed Login Signup UI</h1>
+<section class="shell" aria-label="Login and signup">
+<div class="form-view active" id="login-view">
+<div class="mark" aria-hidden="true">🔐</div>
+<h2>Welcome</h2><p class="sub">Login to continue your journey</p>
+<form id="login-form">
+<div class="field"><input type="email" id="login-email" placeholder="Email Address" autocomplete="email" required></div>
+<div class="field password-wrap"><input type="password" id="login-password" placeholder="Password" autocomplete="current-password" required minlength="6"><button class="eye" type="button" data-target="login-password" aria-label="Show password">◉</button></div>
+<div class="rowline"><label class="remember"><input type="checkbox" id="remember"> Remember me</label><a href="#" id="forgot">Forgot Password?</a></div>
+<button class="primary" type="submit">LOGIN</button>
+<p class="status" id="login-status" role="status"></p>
+</form>
+<div class="footnote">Don't have an account? <button class="round-action" id="to-signup" type="button" aria-label="Create account">+</button></div>
+<div class="social" aria-label="Social sign in"><button type="button" aria-label="Google">G</button><button type="button" aria-label="Facebook">f</button><button type="button" aria-label="LinkedIn">in</button></div>
+</div>
+<div class="form-view" id="signup-view">
+<div class="mark" aria-hidden="true">✨</div>
+<h2>Create Account</h2><p class="sub">Start your journey with us</p>
+<form id="signup-form">
+<div class="field"><input type="text" id="full-name" placeholder="Full Name" autocomplete="name" required minlength="2"></div>
+<div class="field"><input type="email" id="signup-email" placeholder="Email Address" autocomplete="email" required></div>
+<div class="field password-wrap"><input type="password" id="signup-password" placeholder="Password" autocomplete="new-password" required minlength="6"><button class="eye" type="button" data-target="signup-password" aria-label="Show password">◉</button></div>
+<div class="field password-wrap"><input type="password" id="confirm-password" placeholder="Confirm Password" autocomplete="new-password" required minlength="6"><button class="eye" type="button" data-target="confirm-password" aria-label="Show password">◉</button></div>
+<button class="primary" type="submit">CREATE ACCOUNT</button>
+<p class="status" id="signup-status" role="status"></p>
+</form>
+<div class="footnote">Already have an account? <button class="round-action" id="to-login" type="button" aria-label="Back to login">←</button></div>
+</div>
+</section>
+</main>
+<script>
+(()=>{
+ const login=document.getElementById('login-view'),signup=document.getElementById('signup-view');
+ function show(which){login.classList.toggle('active',which==='login');signup.classList.toggle('active',which==='signup');}
+ document.getElementById('to-signup').addEventListener('click',()=>show('signup'));
+ document.getElementById('to-login').addEventListener('click',()=>show('login'));
+ document.querySelectorAll('.eye').forEach(btn=>btn.addEventListener('click',()=>{
+  const input=document.getElementById(btn.dataset.target);
+  input.type=input.type==='password'?'text':'password';
+  btn.setAttribute('aria-label',input.type==='password'?'Show password':'Hide password');
+ }));
+ document.getElementById('login-form').addEventListener('submit',e=>{
+  e.preventDefault();if(!e.currentTarget.reportValidity())return;
+  const s=document.getElementById('login-status');s.textContent='Demo login submitted successfully.';s.className='status ok';
+ });
+ document.getElementById('signup-form').addEventListener('submit',e=>{
+  e.preventDefault();if(!e.currentTarget.reportValidity())return;
+  const pass=document.getElementById('signup-password').value,confirm=document.getElementById('confirm-password').value;
+  const s=document.getElementById('signup-status');
+  if(pass!==confirm){s.textContent='Passwords do not match.';s.className='status';return;}
+  s.textContent='Demo account form completed successfully.';s.className='status ok';
+ });
+ document.getElementById('forgot').addEventListener('click',e=>{
+  e.preventDefault();const s=document.getElementById('login-status');s.textContent='Password reset is a demo flow.';s.className='status';
+ });
+ document.querySelectorAll('.social button').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.social button').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');
+  const s=document.getElementById('login-status');s.textContent=btn.getAttribute('aria-label')+' sign-in is not connected in this demo.';s.className='status';
+ }));
+})();
+</script>
+</body>
+</html>
